@@ -43,31 +43,33 @@ export type GlassCardProps = {
 // so it reads the same at every card size.
 const CARD_OPTICS: GlassOptics = {
   bendMode: 'radial',
-  // Light glass has neither line: their colours and widths stay, so a `borderAlpha` or an
-  // `outlineAlpha` of yours is all it takes to draw one.
-  borderColor: '#000000',
-  borderAlpha: 0,
-  borderWidth: 0.95,
+  // R5: a visible white rim so the glass edge catches the light and reads as glass.
+  borderColor: '#ffffff',
+  borderAlpha: 0.6,
+  borderWidth: 1,
   outlineColor: '#000000',
-  outlineAlpha: 0,
-  outlineWidth: 0.1,
+  outlineAlpha: 0.06,
+  outlineWidth: 0.5,
   frostMix: 1,
   frostEdge: 1,
-  saturation: 1.5,
-  refraction: 1,
-  bendDepth: 0.7,
-  bendCurve: 12,
-  dispersion: 0,
-  magnify: 0,
+  saturation: 1.8,
+  // R5: stronger edge refraction + a touch of chromatic dispersion for the liquid-glass rim.
+  refraction: 1.2,
+  bendDepth: 0.95,
+  bendCurve: 9,
+  dispersion: 0.14,
+  magnify: 0.04,
   light: 0,
   cursorLight: false,
   shadow: 0,
 }
-const SHADOW = '0 16.5px 36px rgba(0, 0, 0, 0.08), 0 26.4px 55.9px rgba(0, 0, 0, 0.08)'
-const TINT = 0.85
+const SHADOW = '0 16.5px 36px rgba(0, 0, 0, 0.10), 0 26.4px 55.9px rgba(0, 0, 0, 0.08)'
+// R5: clearer glass so the colourful backdrop shows through and bends. Card text/charts
+// render ON TOP of the glass, so they stay fully crisp at this lower tint.
+const TINT = 0.5
 /** Dark glass: its own tint colour and cover, a white line just inside the rim and a faint black outline on the very edge. */
 const DARK = { tintColor: '#282828', tint: 0.62, borderColor: '#ffffff', borderAlpha: 0.45, outlineColor: '#000000', outlineAlpha: 0.17 }
-const BLUR = 3
+const BLUR = 5
 
 // The look before the glass draws (first paint, and the permanent look without WebGL2):
 // the same tint, frost and line in CSS, through --glass-card-tint (-dark) and --glass-card-blur.
