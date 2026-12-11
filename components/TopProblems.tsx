@@ -190,10 +190,14 @@ export function TopProblems({ records }: TopProblemsProps) {
                   ))}
                 </div>
 
-                <div className="relative h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                <div className="relative h-2 bg-white/40 rounded-full overflow-hidden" style={{ boxShadow: 'inset 0 1px 2px rgba(30,58,138,0.12)' }}>
                   <div
-                    className="absolute left-0 top-0 h-full rounded-full transition-all bg-blue-500"
-                    style={{ width: `${(count / maxCount) * 100}%` }}
+                    className="absolute left-0 top-0 h-full rounded-full transition-all"
+                    style={{
+                      width: `${(count / maxCount) * 100}%`,
+                      background: 'linear-gradient(180deg, rgba(255,255,255,0.65), rgba(59,130,246,0.55) 45%, rgba(37,99,235,0.92))',
+                      boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.75)',
+                    }}
                   />
                 </div>
               </button>

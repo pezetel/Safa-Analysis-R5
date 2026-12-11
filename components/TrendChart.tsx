@@ -208,8 +208,9 @@ export function TrendChart({ records, eodRecords, sigmaSettings = DEFAULT_SIGMA 
             <ComposedChart data={chartData} margin={{ top: 8, right: 64, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id="colorCount" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3}/>
-                  <stop offset="95%" stopColor="#3b82f6" stopOpacity={0}/>
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity={0.55}/>
+                  <stop offset="30%" stopColor="#3b82f6" stopOpacity={0.5}/>
+                  <stop offset="95%" stopColor="#3b82f6" stopOpacity={0.04}/>
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
@@ -299,8 +300,9 @@ export function TrendChart({ records, eodRecords, sigmaSettings = DEFAULT_SIGMA 
             <AreaChart data={chartData} margin={{ top: 5, right: 15, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id="colorCountOnly" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3}/>
-                  <stop offset="95%" stopColor="#3b82f6" stopOpacity={0}/>
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity={0.55}/>
+                  <stop offset="30%" stopColor="#3b82f6" stopOpacity={0.5}/>
+                  <stop offset="95%" stopColor="#3b82f6" stopOpacity={0.04}/>
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />

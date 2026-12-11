@@ -104,7 +104,14 @@ export function ATADistribution({ records }: ATADistributionProps) {
                 style={{ cursor: 'pointer' }}
               >
                 {chartData.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                  <Cell
+                    key={`cell-${index}`}
+                    fill={COLORS[index % COLORS.length]}
+                    fillOpacity={0.74}
+                    stroke="#ffffff"
+                    strokeOpacity={0.7}
+                    strokeWidth={2}
+                  />
                 ))}
               </Pie>
               <Tooltip content={<CustomTooltip />} />

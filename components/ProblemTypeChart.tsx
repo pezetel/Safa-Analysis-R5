@@ -125,15 +125,19 @@ export function ProblemTypeChart({ records }: ProblemTypeChartProps) {
               />
               <Bar
                 dataKey="count"
-                radius={[6, 6, 0, 0]}
+                radius={[8, 8, 2, 2]}
                 onClick={(data) => handleTypeClick(data.originalType)}
                 style={{ cursor: 'pointer' }}
               >
                 {chartData.map((entry, index) => (
                   <Cell
                     key={`cell-${index}`}
-                    fill={COLORS[entry.originalType] || '#6b7280'}
-                    className="hover:opacity-80 transition-opacity"
+                    fill={COLORS[entry.originalType] || '#9ca3af'}
+                    fillOpacity={0.68}
+                    stroke="#ffffff"
+                    strokeOpacity={0.6}
+                    strokeWidth={1.25}
+                    className="hover:opacity-90 transition-opacity"
                   />
                 ))}
               </Bar>
