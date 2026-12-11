@@ -1,0 +1,11 @@
+# Netlify deploy config for SAFA Analysis R5 (liquid glass edition).
+# The site is intentionally open here (no SITE_PASSWORD / middleware).
+[build]
+  command = "next build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
