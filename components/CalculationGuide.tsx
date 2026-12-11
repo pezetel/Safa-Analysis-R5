@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { BookOpen, ChevronDown, ChevronUp, Plane, Cpu, BookOpenCheck, AlertTriangle, Info, TrendingUp } from 'lucide-react';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 
 export function CalculationGuide() {
   const [openSection, setOpenSection] = useState<string | null>('overview');
@@ -53,7 +54,7 @@ export function CalculationGuide() {
   };
 
   return (
-    <div className="space-y-4">
+    <GlassCard className="rounded-3xl p-5"><div className="space-y-4">
       {/* Header */}
       <div className="bg-white rounded-xl border border-gray-200 p-5">
         <div className="flex items-center gap-3 mb-3">
@@ -760,6 +761,6 @@ export function CalculationGuide() {
           Sigma ayarı tüm analizleri (Component, ATA, Aircraft ve General Alert) eş zamanlı etkiler.
         </div>
       </Section>
-    </div>
+    </div></GlassCard>
   );
 }

@@ -5,6 +5,7 @@ import { computeWeightedStats } from '@/lib/eodProcessor';
 import { useState, useMemo } from 'react';
 import { Plane, AlertTriangle, Shield, TrendingUp, TrendingDown, Minus, Search, X, Info } from 'lucide-react';
 import { DetailModal } from './DetailModal';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 
 interface AircraftPeriodTrackerProps {
   records: SAFARecord[];
@@ -215,7 +216,7 @@ export function AircraftPeriodTracker({
 
   return (
     <>
-      <div className="bg-white rounded-xl border border-gray-200 p-5">
+      <GlassCard className="rounded-2xl p-5">
         {/* Header */}
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
@@ -512,7 +513,7 @@ export function AircraftPeriodTracker({
             </div>
           </div>
         )}
-      </div>
+      </GlassCard>
 
       {modalOpen && (
         <DetailModal

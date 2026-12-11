@@ -6,6 +6,7 @@ import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Responsi
 import { format, parseISO, startOfMonth } from 'date-fns';
 import { enUS } from 'date-fns/locale';
 import { useMemo, useState } from 'react';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 
 interface TrendChartProps {
   records: SAFARecord[];
@@ -176,7 +177,7 @@ export function TrendChart({ records, eodRecords, sigmaSettings = DEFAULT_SIGMA 
   };
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 p-4">
+    <GlassCard className="rounded-2xl p-4">
       <div className="mb-4 flex items-center justify-between">
         <div>
           <h2 className="text-base font-bold text-gray-900">Time Series Analysis</h2>
@@ -379,6 +380,6 @@ export function TrendChart({ records, eodRecords, sigmaSettings = DEFAULT_SIGMA 
           </div>
         )}
       </div>
-    </div>
+    </GlassCard>
   );
 }

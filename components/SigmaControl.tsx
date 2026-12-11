@@ -3,6 +3,7 @@
 import { SigmaSettings } from '@/lib/types';
 import { useState, useRef, useCallback, useEffect } from 'react';
 import { Info, X } from 'lucide-react';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 
 interface SigmaControlProps {
   sigmaSettings: SigmaSettings;
@@ -79,7 +80,7 @@ export function SigmaControl({ sigmaSettings, onChange }: SigmaControlProps) {
 
   return (
     <div className="relative">
-      <div className="bg-white rounded-lg border border-gray-200 px-4 py-3 flex items-center gap-4">
+      <GlassCard className="rounded-2xl px-4 py-3 flex items-center gap-4">
         {/* Label + Info button side by side */}
         <div className="flex items-center gap-2 flex-shrink-0">
           <div className="bg-indigo-100 p-1.5 rounded-lg">
@@ -210,7 +211,7 @@ export function SigmaControl({ sigmaSettings, onChange }: SigmaControlProps) {
             </span>
           </span>
         </div>
-      </div>
+      </GlassCard>
 
       {/* Info popover */}
       {showInfo && (

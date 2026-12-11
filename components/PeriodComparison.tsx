@@ -6,6 +6,7 @@ import { useState, useMemo, useRef, useEffect } from 'react';
 import { TrendingUp, TrendingDown, Minus, Plane, Search, X, ChevronDown, Calendar, Zap, ToggleLeft, ToggleRight } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell } from 'recharts';
 import { DetailModal } from './DetailModal';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 
 interface PeriodComparisonProps {
   records: SAFARecord[];
@@ -846,7 +847,7 @@ export function PeriodComparison({ records, eodRecords, sigmaSettings = DEFAULT_
   };
 
   return (
-    <div className="space-y-6">
+    <GlassCard className="rounded-3xl p-5"><div className="space-y-6">
       {/* Detail Modal */}
       <DetailModal
         isOpen={modalOpen}
@@ -1550,6 +1551,6 @@ export function PeriodComparison({ records, eodRecords, sigmaSettings = DEFAULT_
           )}
         </>
       )}
-    </div>
+    </div></GlassCard>
   );
 }

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { SAFARecord } from '@/lib/types';
 import { ChevronDown, ChevronUp, Search } from 'lucide-react';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 
 interface DataTableProps {
   records: SAFARecord[];
@@ -66,7 +67,7 @@ export function DataTable({ records }: DataTableProps) {
   };
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200">
+    <GlassCard className="rounded-2xl overflow-hidden">
       <div className="p-4 border-b border-gray-200">
         <div className="flex items-center justify-between">
           <div>
@@ -204,6 +205,6 @@ export function DataTable({ records }: DataTableProps) {
           </button>
         </div>
       </div>
-    </div>
+    </GlassCard>
   );
 }

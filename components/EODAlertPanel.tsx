@@ -7,6 +7,7 @@ import { AlertTriangle, Activity, ChevronDown, ChevronUp, Plane, Cpu, BookOpen, 
 import { format, parseISO, startOfMonth, endOfMonth } from 'date-fns';
 import { enUS } from 'date-fns/locale';
 import * as XLSX from 'xlsx';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 
 interface EODAlertPanelProps {
   findings: SAFARecord[];
@@ -198,7 +199,7 @@ export function EODAlertPanel({ findings, eodRecords, sigmaSettings = DEFAULT_SI
 
   return (
     <>
-      <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+      <GlassCard className="rounded-2xl overflow-hidden">
         {/* Header */}
         <button
           onClick={() => setExpanded(!expanded)}
@@ -379,7 +380,7 @@ export function EODAlertPanel({ findings, eodRecords, sigmaSettings = DEFAULT_SI
             </div>
           </div>
         )}
-      </div>
+      </GlassCard>
 
       {/* Detail Modal */}
       {selectedAlert && (

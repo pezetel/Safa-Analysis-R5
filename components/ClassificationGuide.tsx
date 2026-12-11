@@ -1,4 +1,5 @@
 'use client';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 
 const PROBLEM_TYPES = [
   { type: 'DENT',         dot: 'bg-orange-400',  keywords: 'DENT, DENTED  (whole word — IDENT does not match)' },
@@ -149,7 +150,7 @@ const COMPONENT_GROUPS = [
 
 export function ClassificationGuide() {
   return (
-    <div className="space-y-8">
+    <GlassCard className="rounded-3xl p-5"><div className="space-y-8">
       {/* Problem Types */}
       <section>
         <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">Problem Types</h2>
@@ -187,6 +188,6 @@ export function ClassificationGuide() {
           ))}
         </div>
       </section>
-    </div>
+    </div></GlassCard>
   );
 }

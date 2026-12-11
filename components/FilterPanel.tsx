@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { AnalysisResult } from '@/lib/types';
 import { Filter, X, Search, Calendar, Clock } from 'lucide-react';
 import { format, subMonths, startOfMonth, endOfMonth, startOfYear } from 'date-fns';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 
 interface FilterPanelProps {
   data: AnalysisResult;
@@ -207,7 +208,7 @@ export function FilterPanel({ data, onFilter }: FilterPanelProps) {
   }, [startDate, endDate, latestDate, earliestDate]);
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200">
+    <GlassCard className="rounded-2xl overflow-hidden">
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="w-full flex items-center justify-between p-3 hover:bg-gray-50 transition-colors"
@@ -513,6 +514,6 @@ export function FilterPanel({ data, onFilter }: FilterPanelProps) {
           </div>
         </div>
       )}
-    </div>
+    </GlassCard>
   );
 }

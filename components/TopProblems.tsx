@@ -4,6 +4,7 @@ import { SAFARecord } from '@/lib/types';
 import { AlertTriangle, Package, ChevronRight, Tag, Search, X, ChevronDown, ChevronUp } from 'lucide-react';
 import { useState, useMemo } from 'react';
 import { DetailModal } from './DetailModal';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 
 interface TopProblemsProps {
   records: SAFARecord[];
@@ -74,7 +75,7 @@ export function TopProblems({ records }: TopProblemsProps) {
 
   return (
     <>
-      <div className="bg-white rounded-xl border border-gray-200 p-4">
+      <GlassCard className="rounded-2xl p-4">
         <div className="mb-4">
           <h2 className="text-base font-bold text-gray-900">All Findings by Component</h2>
           <p className="text-xs text-gray-600 mt-1">
@@ -235,7 +236,7 @@ export function TopProblems({ records }: TopProblemsProps) {
             : `Showing ${displayedComponents.length} of ${allComponents.length} components · ${records.length} total findings`
           }
         </div>
-      </div>
+      </GlassCard>
 
       {selectedComponent && (
         <DetailModal

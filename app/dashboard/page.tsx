@@ -23,6 +23,7 @@ import Link from 'next/link';
 import * as XLSX from 'xlsx';
 import { exportFullReport } from '@/lib/excelExporter';
 import { APP_VERSION } from '@/lib/version';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 
 const DEFAULT_SIGMA: SigmaSettings = { multiplier: 2 };
 
@@ -252,7 +253,7 @@ export default function Dashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <RefreshCw className="h-10 w-10 text-blue-600 animate-spin mx-auto mb-4" />
           <p className="text-gray-600">Loading data...</p>
@@ -263,9 +264,9 @@ export default function Dashboard() {
 
   if (error || !data) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-center max-w-md mx-auto p-8">
-          <div className="bg-white rounded-lg shadow-lg p-8">
+          <GlassCard className="rounded-3xl p-8">
             <AlertCircle className="h-16 w-16 text-red-500 mx-auto mb-4" />
             <h2 className="text-xl font-bold text-gray-900 mb-2">No Data Loaded Yet</h2>
             <p className="text-gray-600 mb-6">
@@ -278,15 +279,15 @@ export default function Dashboard() {
               <ArrowLeft className="h-5 w-5" />
               Go to home page and upload a file
             </Link>
-          </div>
+          </GlassCard>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="bg-white border-b shadow-sm sticky top-0 z-10">
+    <div className="min-h-screen">
+      <div className="bg-white/70 backdrop-blur-xl border-b border-white/60 shadow-sm sticky top-0 z-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">

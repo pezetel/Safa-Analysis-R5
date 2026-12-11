@@ -5,6 +5,7 @@ import { getATADescription } from '@/lib/ataLookup';
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip, Sector } from 'recharts';
 import { useState } from 'react';
 import { DetailModal } from './DetailModal';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 
 interface ATADistributionProps {
   records: SAFARecord[];
@@ -77,7 +78,7 @@ export function ATADistribution({ records }: ATADistributionProps) {
 
   return (
     <>
-      <div className="bg-white rounded-xl border border-gray-200 p-5">
+      <GlassCard className="rounded-2xl p-5">
         <div className="mb-6">
           <h2 className="text-lg font-bold text-gray-900">ATA Chapter Distribution</h2>
           <p className="text-sm text-gray-600 mt-1">Top 8 system categories (Click to view details)</p>
@@ -140,7 +141,7 @@ export function ATADistribution({ records }: ATADistributionProps) {
             </button>
           ))}
         </div>
-      </div>
+      </GlassCard>
 
       {selectedATA && (
         <DetailModal

@@ -7,6 +7,7 @@ import { useState, useMemo } from 'react';
 import { DetailModal } from './DetailModal';
 import { computeWeightedStats, getAlertLevelSigma } from '@/lib/eodProcessor';
 import { ChevronDown, ChevronUp, Search, X, Plane, AlertTriangle, TrendingUp } from 'lucide-react';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 
 interface AircraftHeatmapProps {
   records: SAFARecord[];
@@ -256,7 +257,7 @@ export function AircraftHeatmap({ records, eodRecords, sigmaSettings = DEFAULT_S
 
   return (
     <>
-      <div className="bg-white rounded-lg border border-gray-200 p-4">
+      <GlassCard className="rounded-2xl p-4">
         <div className="mb-4 flex items-center justify-between flex-wrap gap-3">
           <div>
             <h2 className="text-base font-bold text-gray-900 flex items-center gap-2">
@@ -687,7 +688,7 @@ export function AircraftHeatmap({ records, eodRecords, sigmaSettings = DEFAULT_S
             </button>
           </div>
         )}
-      </div>
+      </GlassCard>
 
       {selectedCell && (
         <DetailModal

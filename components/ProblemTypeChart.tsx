@@ -4,6 +4,7 @@ import { SAFARecord } from '@/lib/types';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import { useState } from 'react';
 import { DetailModal } from './DetailModal';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 
 interface ProblemTypeChartProps {
   records: SAFARecord[];
@@ -79,7 +80,7 @@ export function ProblemTypeChart({ records }: ProblemTypeChartProps) {
 
   return (
     <>
-      <div className="bg-white rounded-lg border border-gray-200 p-4">
+      <GlassCard className="rounded-2xl p-4">
         <div className="mb-4">
           <h2 className="text-base font-bold text-gray-900">Problem Type Distribution</h2>
           <p className="text-xs text-gray-600 mt-0.5">Analysis by finding type (Click to view details)</p>
@@ -158,7 +159,7 @@ export function ProblemTypeChart({ records }: ProblemTypeChartProps) {
             </button>
           ))}
         </div>
-      </div>
+      </GlassCard>
 
       {selectedType && (
         <DetailModal

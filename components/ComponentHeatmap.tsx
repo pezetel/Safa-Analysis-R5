@@ -7,6 +7,7 @@ import { format, parseISO, startOfMonth } from 'date-fns';
 import { enUS } from 'date-fns/locale';
 import { computeWeightedStats, getAlertLevelSigma } from '@/lib/eodProcessor';
 import { ChevronDown, ChevronUp, Search, X } from 'lucide-react';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 
 interface ComponentHeatmapProps {
   records: SAFARecord[];
@@ -168,7 +169,7 @@ export function ComponentHeatmap({ records, eodRecords, sigmaSettings = DEFAULT_
 
   return (
     <>
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
+      <GlassCard className="rounded-2xl p-6">
         <div className="mb-4 flex items-center justify-between flex-wrap gap-3">
           <div>
             <h2 className="text-lg font-bold text-gray-900">Component - Time Heatmap</h2>
@@ -440,7 +441,7 @@ export function ComponentHeatmap({ records, eodRecords, sigmaSettings = DEFAULT_
             </div>
           </div>
         )}
-      </div>
+      </GlassCard>
 
       <DetailModal
         isOpen={isModalOpen}
